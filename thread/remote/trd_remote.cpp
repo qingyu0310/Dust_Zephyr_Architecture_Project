@@ -45,9 +45,7 @@ bool thread_init()
         return false;
     }
 
-    remote_.Init(rx);
-	
-    return true;
+    return remote_.Init(rx);
 }
 
 bool thread_start()

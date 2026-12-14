@@ -52,9 +52,12 @@ config TRD_GPIO
 
 config TRD_REMOTE
     bool "Remote thread"
-    default n
-    select DUST_MOD_DEV_REMOTE
-    select DUST_MOD_DEV_REMOTE_AUTO
+    default y
+    select DUST_SVC_REMOTE
+    select DUST_MOD_DEV_REMOTE_DR16
+    select DUST_MOD_DEV_REMOTE_SBUS
+    select DUST_MOD_DEV_REMOTE_VT12
+    select DUST_MOD_DEV_REMOTE_VT13
     help
       Enable remote receiver thread.
 
@@ -64,7 +67,7 @@ config TRD_REMOTE
 
 config TRD_IMU
     bool "IMU thread"
-    default y
+    default n
     select DUST_SVC_IMU
     select DUST_MOD_DEV_IMU_ICM42688P
     select DUST_TPC_IMU_TO
@@ -77,7 +80,7 @@ config TRD_IMU
 
 config TRD_TEST
     bool "User test add config"
-	default y
+	default n
     select DUST_COM_ETHERCAT
     select DUST_COM_UART_DMA
     select DUST_DEV_ECAT_PHY_JL1111
