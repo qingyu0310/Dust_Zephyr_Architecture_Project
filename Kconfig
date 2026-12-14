@@ -20,20 +20,6 @@ config USE_CMD_SHELL
     help
       Shell debug console — UART thread + var/log sub-commands.
 
-config USE_CMD_BUZZER
-    bool "Buzzer control"
-    default n
-    select DUST_CMD_BUZZER
-    help
-      Buzzer control — PWM beep via cmd/buzzer.
-
-config USE_CMD_FLASH
-    bool "SPI Flash"
-    default n
-    select DUST_CMD_FLASH
-    help
-      SPI NOR Flash read/write/erase via cmd/flash.
-
 # ============================================================================
 
 # =================               TRD_GPIO                ====================
