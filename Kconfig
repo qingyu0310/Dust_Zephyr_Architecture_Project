@@ -64,8 +64,9 @@ config TRD_REMOTE
 
 config TRD_IMU
     bool "IMU thread"
-    default n
-    select DUST_MOD_DEV_IMU
+    default y
+    select DUST_SVC_IMU
+    select DUST_MOD_DEV_IMU_ICM42688P
     select DUST_TPC_IMU_TO
     help
       Enable IMU acquisition, heater control, and publish thread.

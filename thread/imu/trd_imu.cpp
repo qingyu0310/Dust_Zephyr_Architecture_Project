@@ -12,15 +12,29 @@
 #pragma message "Compiling Thread/Imu"
 
 #include "imu.hpp"
+#include "icm42688p.hpp"
 #include "Init_entry.hpp"
 
+#include <zephyr/devicetree.h>
+#include <zephyr/drivers/spi.h>
+
 namespace thread::imu {
+
+static const struct spi_dt_spec imu_spi_ = SPI_DT_SPEC_GET(
+    DT_ALIAS(imu_spi), SPI_WORD_SET(8) | SPI_TRANSFER_MSB | SPI_MODE_CPOL | SPI_MODE_CPHA);
+
+static icm42688p::Icm42688p imu_dev_ = icm42688p::Icm42688p::Builder()
+                                           .Spi(&imu_spi_)
+                                           .AccelOdr(icm42688p::Odr::Hz1600)
+                                           .GyroOdr(icm42688p::Odr::Hz1600)
+                                           .Build();
 
 static ::imu::ImuManager imu_ {};
 
 bool thread_init()
 {
-    return imu_.Init();
+    imu_.SetSource(&imu_dev_);
+    return imu_.Init(::imu::ImuStartMode::Normal, ImuOffsetData{}, alg::attitude::QuaternionEkf::Config{}, heater::Config{});
 }
 
 bool thread_start()
